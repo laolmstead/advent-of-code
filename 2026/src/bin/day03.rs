@@ -38,7 +38,7 @@ fn part1(input: &str) -> i64 {
 }
 
 fn part2(input: &str) -> i64 {
-        let coordinates: HashSet<(i32, i32)> = input
+    let coordinates: HashSet<(i32, i32)> = input
         .lines()
         .enumerate()
         .flat_map(|(y, line)| {
@@ -229,6 +229,5 @@ mod tests {
         assert_eq!(super::part2(TEST6), 6);
         assert_eq!(super::part2(TEST7), 5);
         assert_eq!(super::part2(TEST8), 196);
-
     }
 }
