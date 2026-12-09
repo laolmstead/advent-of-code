@@ -38,8 +38,34 @@ fn part1(input: &str) -> i64 {
 }
 
 fn part2(input: &str) -> i64 {
-    // todo
-    0  
+        let coordinates: HashSet<(i32, i32)> = input
+        .lines()
+        .enumerate()
+        .flat_map(|(y, line)| {
+            line.trim().chars().enumerate().filter_map(move |(x, c)| {
+                if c == '#' {
+                    Some((x as i32, y as i32))
+                } else {
+                    None
+                }
+            })
+        })
+        .collect();
+
+    let count = coordinates
+        .iter()
+        .flat_map(|&(x1, y1)| {
+            coordinates
+                .iter()
+                .filter(move |&&p| p != (x1, y1))
+                .map(move |&(x2, y2)| (x1, y1, x2 - x1, y2 - y1))
+        })
+        .filter(|&(x1, y1, dx, dy)| {
+            coordinates.contains(&(x1 - dy, y1 + dx)) && coordinates.contains(&(x1 + dx - dy, y1 + dy + dx))
+        })
+        .count();
+
+    (count / 4) as i64
 }
 
 #[cfg(test)]
@@ -131,6 +157,78 @@ mod tests {
 
     #[test]
     fn test_part2() {
-        // todo
+        const TEST1: &str = "\
+        #...#
+        .....
+        .....
+        .....
+        #...#";
+
+        const TEST2: &str = "\
+        .#...
+        ....#
+        .....
+        #....
+        ...#.";
+
+        const TEST3: &str = "\
+        ..#..
+        .....
+        #...#
+        .....
+        ..#..";
+
+        const TEST4: &str = "\
+        ....#..
+        .......
+        #......
+        .......
+        ......#
+        .......
+        ..#....";
+
+        const TEST5: &str = "\
+        #..#..#
+        .......
+        .......
+        #..#..#
+        .......
+        .......
+        #..#..#";
+
+        const TEST6: &str = "\
+        ..#....
+        ....#..
+        .#....#
+        ...#...
+        #....#.
+        ..#....
+        ....#..";
+
+        const TEST7: &str = "\
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#";
+
+        const TEST8: &str = "\
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######";
+
+        assert_eq!(super::part2(TEST1), 1);
+        assert_eq!(super::part2(TEST2), 1);
+        assert_eq!(super::part2(TEST3), 1);
+        assert_eq!(super::part2(TEST4), 1);
+        assert_eq!(super::part2(TEST5), 6);
+        assert_eq!(super::part2(TEST6), 6);
+        assert_eq!(super::part2(TEST7), 5);
+        assert_eq!(super::part2(TEST8), 196);
+
     }
 }
