@@ -15,7 +15,21 @@ fn part1(input: &str) -> i64 {
 }
 
 fn part2(input: &str) -> i64 {
-    0
+    let ops = parse_operations(input);
+    let mut seen = HashSet::new();
+    let mut stack = vec![0i64];
+    seen.insert(0);
+
+    while let Some(value) = stack.pop() {
+        for op in &ops {
+            let next = apply_part2(value, op);
+            if seen.insert(next) {      // true only if next was not already in the set
+                stack.push(next);       // explore from it later
+            }
+        }
+    }
+
+    seen.iter().sum()
 }
 
 #[derive(Debug)]
@@ -79,6 +93,11 @@ fn apply(acc: i64, op: &Op) -> i64 {
     }
 }
 
+fn apply_part2(acc: i64, op: &Op) -> i64 {
+    let next = apply(acc, op);
+    if next > 9999 { acc } else { next }
+}
+
 fn append_num(input: &str, num: i64) -> i64 {
     if input == "0" {
         return num;
@@ -122,12 +141,12 @@ mod tests {
     #[test]
     fn test_part1() {
         const TEST: &str = "[9] [*9] [/2] [1->9] [oct] [bksp]";
-
         assert_eq!(super::part1(TEST), 4268);
     }
 
     #[test]
     fn test_part2() {
-        // todo
+        const TEST: &str = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+        assert_eq!(super::part2(TEST), 35332647);   
     }
 }
