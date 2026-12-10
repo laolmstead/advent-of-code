@@ -7,18 +7,10 @@ fn main() {
 }
 
 fn part1(input: &str) -> i64 {
-    let barcodes = input
+    input
         .lines()
-        .map(|line| line.trim())
-        .filter(|line| !line.is_empty())
-        .collect::<Vec<_>>();
-
-    let mut total_pattern_len: i64 = 0;
-    for barcode in barcodes {
-        total_pattern_len += shortest_pattern_length(barcode);
-    }
-
-    total_pattern_len
+        .map(|line| shortest_pattern_length(line.trim()))
+        .sum()
 }
 
 fn part2(input: &str) -> i64 {
