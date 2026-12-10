@@ -1,5 +1,3 @@
-use std::collections::{HashSet};
-
 fn main() {
     let input = std::fs::read_to_string("inputs/day04.txt").unwrap();
     println!("Part 1: {}", part1(&input));
@@ -14,8 +12,8 @@ fn part1(input: &str) -> i64 {
 }
 
 fn part2(input: &str) -> i64 {
-    // todo
-    0
+    let joined: String = input.chars().filter(|c| !c.is_whitespace()).collect();
+    shortest_pattern_length(&joined)
 }
 
 fn shortest_pattern_length(barcode: &str) -> i64 {
@@ -63,6 +61,22 @@ mod tests {
 
     #[test]
     fn test_part2() {
-        // todo
+        const TEST: &str = "\
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r";
+
+        assert_eq!(super::part2(TEST), 16);
     }
 }
