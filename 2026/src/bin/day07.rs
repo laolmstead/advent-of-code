@@ -22,11 +22,11 @@ fn part1(input: &str) -> String {
 }
 
 fn part2(input: &str) -> String {
-    let rules: HashMap<&str, Rule> = input.lines().map(parse_line).collect();
+    let rules: Vec<(&str, Rule)> = input.lines().map(parse_line).collect();
 
-    let mut cache: HashMap<&str, (i64, i64)> = HashMap::new();
+    let mut index: HashMap<&str, usize> = HashMap::new();
 
-    let (x, y) = resolve_linear_system();
+    let (x, y) = resolve_linear_system("X", &rules, &mut index);
     format!("{x},{y}")
 }
 
@@ -76,9 +76,112 @@ fn resolve_recursive<'a>(
     p
 }
 
-fn resolve_linear_system<'a>() -> (i64, i64) {
+const EPS: f64 = 1e-9;
 
-    (0, 0)
+fn resolve_linear_system<'a>(
+    name: &'a str,
+    rules: &Vec<(&'a str, Rule<'a>)>,
+    index: &mut HashMap<&'a str, usize>
+) -> (i64, i64) {
+    for (n, rule) in rules {
+        let next = index.len();
+        index.entry(n).or_insert(next);
+
+        match rule {
+            Rule::At(_, _) => {}
+            Rule::Offset { from,.. } => {
+                let next = index.len();
+                index.entry(from).or_insert(next);
+            }
+            Rule::Between(a, b) => {
+                for operand in [a, b] {
+                    let next = index.len();
+                    index.entry(operand).or_insert(next);
+                }
+            }
+        }
+    }
+
+    let n = index.len();
+    let mut matrix = vec![vec![0.0_f64; n + 2]; rules.len()];
+
+    for (row, (name, rule)) in rules.iter().enumerate() {
+        match rule {
+            Rule::At(x, y ) => {
+                matrix[row][index[name]] += 1.0;
+                matrix[row][n] = *x as f64;
+                matrix[row][n + 1] = *y as f64;
+            }
+            Rule::Offset {dx, dy, from} => {
+                matrix[row][index[name]] += 1.0;
+                matrix[row][index[from]] -= 1.0;
+                matrix[row][n] = *dx as f64;
+                matrix[row][n + 1] = *dy as f64;
+            }
+            Rule::Between(a, b) => {
+                matrix[row][index[name]] += 2.0;
+                matrix[row][index[a]] -= 1.0;
+                matrix[row][index[b]] -= 1.0;
+            }
+        }
+    }
+
+    reduce(&mut matrix, index.len());
+
+    let col = index[&name];
+
+    let row = matrix
+        .iter()
+        .find(|row| row[col].abs() > EPS)
+        .expect(&format!("{name} has no pivot row"));
+
+    let determined = (0..n).all(|c| c == col || row[c].abs() < EPS);
+    assert!(determined, "{name} is not uniquely determined");
+
+    let x = row[n].round() as i64;
+    let y = row[n + 1].round() as i64;
+
+    (x, y)
+}
+
+fn reduce(matrix: &mut Vec<Vec<f64>>, n: usize) {
+    let rows = matrix.len();
+    let mut pivot_row = 0;
+
+    for col in 0..n {
+        if pivot_row == rows {
+            break;
+        }
+
+        let best = (pivot_row..rows)
+            .max_by(|&a, &b| matrix[a][col].abs().total_cmp(&matrix[b][col].abs()))
+            .unwrap();
+        if matrix[best][col].abs() < EPS {
+            continue;
+        }
+        matrix.swap(pivot_row, best);
+
+        let p = matrix[pivot_row][col];
+        for v in matrix[pivot_row].iter_mut() {
+            *v /= p;
+        }
+
+        let pivot = matrix[pivot_row].clone();
+        for r in 0..rows {
+            if r == pivot_row {
+                continue;
+            }
+            let f = matrix[r][col];
+            if f.abs() < EPS {
+                continue;
+            }
+            for c in 0..n + 2 {
+                matrix[r][c] -= f * pivot[c];
+            }
+        }
+
+        pivot_row += 1;
+    }
 }
 
 #[cfg(test)]
