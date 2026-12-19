@@ -10,8 +10,8 @@
             "request": "launch",
             "cargo": {
                 "args": [
-                    "build", 
-                    "--bin=day01", 
+                    "build",
+                    "--bin=day01",
                     "--package=aoc2026",
                     "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
                 ],
@@ -21,7 +21,7 @@
                 }
             },
             "args": [],
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}/2026"
         },
         {
             "name": "Run Day 02",
@@ -29,8 +29,8 @@
             "request": "launch",
             "cargo": {
                 "args": [
-                    "build", 
-                    "--bin=day02", 
+                    "build",
+                    "--bin=day02",
                     "--package=aoc2026",
                     "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
                 ],
@@ -40,7 +40,121 @@
                 }
             },
             "args": [],
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 03",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day03",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day03",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 04",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day04",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day04",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 05",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day05",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day05",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 06",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day06",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day06",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 07",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day07",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day07",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
+        },
+        {
+            "name": "Run Day 08",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=day08",
+                    "--package=aoc2026",
+                    "--manifest-path=${workspaceFolder}/2026/Cargo.toml"
+                ],
+                "filter": {
+                    "name": "day08",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}/2026"
         }
     ]
 }
